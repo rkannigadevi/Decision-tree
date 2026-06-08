@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Tree Learning – ID3 vs CART</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Decision Tree Learning: <span>ID3 vs CART</span></h1>
+            <p class="subtitle">An Interactive Educational Journey into Classification Algorithms</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls card">
+            <h2>Algorithm Setup</h2>
+            <div class="control-group">
+                <label for="algo-select">Select Algorithm:</label>
+                <select id="algo-select">
+                    <option value="ID3">ID3 (Information Gain)</option>
+                    <option value="CART">CART (Gini Index)</option>
+                </select>
+                <button id="run-btn" class="primary-btn">Run Algorithm</button>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <!-- Left Column: Data and Math -->
+            <div class="side-column">
+                <div class="card" id="dataset-card">
+                    <h2>Sample Dataset: Play Tennis</h2>
+                    <div class="table-container" id="dataset-container">
+                        <!-- Table injected by JS -->
+                    </div>
+                </div>
+
+                <div class="card" id="formula-card">
+                    <h2>Mathematical Formula</h2>
+                    <div id="formula-display" class="formula-box">
+                        <!-- Formula injected by JS based on selection -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Calculations and Tree -->
+            <div class="main-column">
+                <div class="card" id="tree-card">
+                    <h2>Generated Decision Tree</h2>
+                    <div id="tree-viz-container">
+                        <svg id="tree-svg"></svg>
+                    </div>
+                    <div id="accuracy-badge" class="badge">Accuracy: --%</div>
+                </div>
+
+                <div class="card" id="steps-card">
+                    <h2>Step-by-Step Calculations</h2>
+                    <div id="calculation-logs" class="logs">
+                        <p class="placeholder">Click "Run Algorithm" to see the math in action...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison card">
+            <h2>ID3 vs CART Comparison</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>ID3</th>
+                            <th>CART</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Splitting Criterion</td>
+                            <td>Information Gain / Entropy</td>
+                            <td>Gini Index / Gini Impurity</td>
+                        </tr>
+                        <tr>
+                            <td>Tree Structure</td>
+                            <td>Multi-way split (one per category)</td>
+                            <td>Binary split (strictly two branches)</td>
+                        </tr>
+                        <tr>
+                            <td>Variable Types</td>
+                            <td>Best for Categorical</td>
+                            <td>Supports Categorical & Numerical</td>
+                        </tr>
+                        <tr>
+                            <td>Output</td>
+                            <td>Classification</td>
+                            <td>Classification & Regression</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Designed for Undergraduate Machine Learning Students</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

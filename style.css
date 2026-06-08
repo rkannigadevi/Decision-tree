@@ -1,0 +1,225 @@
+:root {
+    --primary: #4a90e2;
+    --primary-dark: #357abd;
+    --secondary: #6c757d;
+    --accent: #f39c12;
+    --bg-light: #f8f9fa;
+    --bg-soft: #f0f4f8;
+    --text-main: #2c3e50;
+    --text-muted: #5a6c7d;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --border-color: #e1e8ed;
+    --success: #27ae60;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-soft);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Outfit', sans-serif;
+    color: #1a2a3a;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: white;
+    padding: 40px 0;
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+header h1 span {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* Base Components */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--bg-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Controls */
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    min-width: 200px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+select:focus {
+    border-color: var(--primary);
+}
+
+/* Layout Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background: var(--bg-light);
+    font-weight: 600;
+}
+
+/* Formula Box */
+.formula-box {
+    background: #fdfdfd;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+}
+
+/* Logs */
+.logs {
+    max-height: 400px;
+    overflow-y: auto;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.9rem;
+}
+
+.log-entry { margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+.log-calc { color: #ce9178; }
+.log-step { color: var(--primary); font-weight: bold; margin-bottom: 5px; display: block; }
+.log-highlight { color: #f1c40f; }
+
+/* Tree Visualization */
+#tree-viz-container {
+    width: 100%;
+    min-height: 400px;
+    background: #fcfcfc;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    overflow: auto;
+    position: relative;
+}
+
+#tree-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.node circle { fill: #fff; stroke: var(--primary); stroke-width: 2px; }
+.node text { font-size: 12px; font-weight: 500; }
+.link { fill: none; stroke: #ccc; stroke-width: 1.5px; }
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--success);
+    color: white;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.placeholder {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
